@@ -65,12 +65,3 @@ The application integrates **3 external REST APIs** to provide real-time utiliti
     *Note: No database setup is required. The app will automatically create the necessary JSON data files on the first launch.*
 
 ---
-
-## 📷 Screenshots
-
-| Dashboard | My Goals | Goal Details |
-|:---:|:---:|:---:|
-| *(Place screenshot here)* | *(Place screenshot here)* | *(Place screenshot here)* |
-
----
-*Created by Stoyan Tsiparov*
