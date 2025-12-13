@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:GoalFlowApp"
+             x:Class="GoalFlowApp.AchivementFilter"
+             Title="Постижения"
+             BackgroundColor="#F4F6F5">
+    <ContentPage.Resources>
+        <Color x:Key="PrimaryColor">#6D9773</Color>
+        <Color x:Key="DarkColor">#0C3B2E</Color>
+        <Color x:Key="AccentColor">#BB8A52</Color>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="25">
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="🏆 Твоите успехи"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource DarkColor}"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="(Натисни категория за детайли)"
+                       FontSize="12"
+                       TextColor="{StaticResource PrimaryColor}"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*, *"
+                  RowDefinitions="Auto, Auto"
+                  ColumnSpacing="20"
+                  RowSpacing="20">
+
+                <Border Grid.Row="0" Grid.Column="0"
+                        BindingContext="{Binding FinanceStats}"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 20"
+                        StrokeThickness="0"
+                        Padding="20">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="10" Offset="0,5"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCategoryTapped" CommandParameter="{Binding Type}"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10">
+                        <Image Source="{Binding ImageSource}" WidthRequest="60" HeightRequest="60" HorizontalOptions="Center"/>
+                        <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource DarkColor}" HorizontalOptions="Center"/>
+                        <Label Text="{Binding DisplayText}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource AccentColor}" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1"
+                        BindingContext="{Binding LearningStats}"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 20"
+                        StrokeThickness="0"
+                        Padding="20">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="10" Offset="0,5"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCategoryTapped" CommandParameter="{Binding Type}"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10">
+                        <Image Source="{Binding ImageSource}" WidthRequest="60" HeightRequest="60" HorizontalOptions="Center"/>
+                        <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource DarkColor}" HorizontalOptions="Center"/>
+                        <Label Text="{Binding DisplayText}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource AccentColor}" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0"
+                        BindingContext="{Binding SportStats}"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 20"
+                        StrokeThickness="0"
+                        Padding="20">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="10" Offset="0,5"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCategoryTapped" CommandParameter="{Binding Type}"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10">
+                        <Image Source="{Binding ImageSource}" WidthRequest="60" HeightRequest="60" HorizontalOptions="Center"/>
+                        <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource DarkColor}" HorizontalOptions="Center"/>
+                        <Label Text="{Binding DisplayText}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource AccentColor}" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1"
+                        BindingContext="{Binding PersonalStats}"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 20"
+                        StrokeThickness="0"
+                        Padding="20">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.05" Radius="10" Offset="0,5"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCategoryTapped" CommandParameter="{Binding Type}"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10">
+                        <Image Source="{Binding ImageSource}" WidthRequest="60" HeightRequest="60" HorizontalOptions="Center"/>
+                        <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource DarkColor}" HorizontalOptions="Center"/>
+                        <Label Text="{Binding DisplayText}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource AccentColor}" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
