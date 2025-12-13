@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GoalFlowApp.MainPage"
+             Shell.NavBarIsVisible="False"
+             Title="GoalFlow"
+             BackgroundColor="#F4F6F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,15" Spacing="20">
+
+            <Image Source="goalflow.png" 
+                   HorizontalOptions="Center" 
+                   HeightRequest="140" 
+                   Aspect="AspectFit"
+                   Margin="0,0,0,10"/>
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+
+                <Frame Grid.Column="0" BackgroundColor="#BB8A52" CornerRadius="20" Padding="20" HasShadow="True" BorderColor="Transparent">
+                    <StackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label Text="{Binding AchievedPoints}" FontSize="36" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                        <Label Text="Точки" FontSize="14" HorizontalOptions="Center" TextColor="#F4F6F5" FontAttributes="Bold"/>
+                    </StackLayout>
+                </Frame>
+
+                <Frame Grid.Column="1" BackgroundColor="#0C3B2E" CornerRadius="20" Padding="20" HasShadow="True" BorderColor="Transparent">
+                    <StackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label Text="{Binding GoalsRatio}" FontSize="36" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                        <Label Text="Цели" FontSize="14" HorizontalOptions="Center" TextColor="#6D9773"/>
+                    </StackLayout>
+                </Frame>
+            </Grid>
+
+            <StackLayout Spacing="15" Margin="0, 5, 0, 10">
+                <Button Text="🏆 Изпълнени цели" 
+                        BackgroundColor="#0C3B2E" 
+                        TextColor="White" 
+                        CornerRadius="15" 
+                        HeightRequest="60" 
+                        FontAttributes="Bold" 
+                        FontSize="16" 
+                        Clicked="OnClickAchievements"/>
+
+                <Button Text="📅 Цели за изпълнение" 
+                        BackgroundColor="#6D9773" 
+                        TextColor="White" 
+                        CornerRadius="15" 
+                        HeightRequest="60" 
+                        FontAttributes="Bold" 
+                        FontSize="16" 
+                        Clicked="OnClickTodo"/>
+
+                <Button Text="📂 Всички цели" 
+                        BackgroundColor="#BB8A52" 
+                        TextColor="White" 
+                        CornerRadius="15" 
+                        HeightRequest="60" 
+                        FontAttributes="Bold" 
+                        FontSize="16" 
+                        Clicked="OnClickMyGoals"/>
+            </StackLayout>
+
+            <BoxView HeightRequest="1" Color="#D0D6D3" Margin="10,0"/>
+
+            <Frame BackgroundColor="White" CornerRadius="15" Padding="15" HasShadow="False" BorderColor="Transparent">
+                <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
+                    <Label x:Name="LblQuote" 
+                           Grid.Column="0"
+                           Text="..." 
+                           FontSize="14" 
+                           FontAttributes="Italic" 
+                           TextColor="#0C3B2E" 
+                           VerticalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Button Grid.Column="1"
+                            Text="🔄"
+                            BackgroundColor="Transparent"
+                            TextColor="#6D9773"
+                            FontSize="22"
+                            Padding="0"
+                            WidthRequest="50"
+                            HeightRequest="50"
+                            Clicked="OnRefreshQuoteClicked"/>
+                </Grid>
+            </Frame>
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                <Frame Grid.Column="0" BackgroundColor="#E8ECE9" CornerRadius="15" Padding="15" HasShadow="False" BorderColor="Transparent" VerticalOptions="Fill">
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Label Text="📍 Времето" FontSize="11" TextColor="#6D9773" FontAttributes="Bold" HorizontalOptions="Center"/>
+
+                        <Label x:Name="LblWeather" 
+                               Text="Зареждане..." 
+                               FontSize="16" 
+                               TextColor="#0C3B2E"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnChangeCityClicked"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Label Text="(смени)" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Column="1" BackgroundColor="White" CornerRadius="15" Padding="10" HasShadow="False" BorderColor="#E8ECE9" VerticalOptions="Fill">
+                    <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+                        <Label x:Name="LblConversionDirection" Text="BGN ➡ Чужда" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+
+                        <Grid ColumnDefinitions="2*, *" ColumnSpacing="5">
+                            <Entry x:Name="EntAmount" Placeholder="100" Keyboard="Numeric" FontSize="14" HeightRequest="45" BackgroundColor="#F4F6F5" TextColor="#0C3B2E" HorizontalOptions="Fill"/>
+                            <Picker x:Name="PckCurrency" Grid.Column="1" FontSize="14" HeightRequest="45" BackgroundColor="#F4F6F5" TextColor="#0C3B2E" FontAttributes="Bold" HorizontalOptions="Fill">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>EUR</x:String>
+                                        <x:String>USD</x:String>
+                                        <x:String>GBP</x:String>
+                                        <x:String>CHF</x:String>
+                                        <x:String>TRY</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                                <Picker.SelectedIndex>1</Picker.SelectedIndex>
+                            </Picker>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+                            <Button Text="⇅" Padding="0" FontSize="18" BackgroundColor="#BB8A52" TextColor="White" HeightRequest="40" WidthRequest="35" CornerRadius="10" Clicked="OnSwapCurrencyClicked"/>
+                            <Label x:Name="LblCurrencyResult" Grid.Column="1" Text="0.00" FontSize="15" FontAttributes="Bold" TextColor="#0C3B2E" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Button Text="OK" Grid.Column="2" Padding="0" FontSize="12" BackgroundColor="#6D9773" TextColor="White" HeightRequest="40" WidthRequest="35" CornerRadius="10" Clicked="OnCalculateCurrencyClicked"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

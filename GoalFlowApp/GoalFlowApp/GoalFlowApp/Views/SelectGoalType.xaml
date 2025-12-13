@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GoalFlowApp.SelectGoalType"
+             Title="Нова цел"
+             BackgroundColor="#0C3B2E">
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="25" VerticalOptions="Center">
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Нова цел"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+                <Label Text="Избери категория, за да започнеш"
+                       FontSize="16"
+                       TextColor="#6D9773"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*, *" 
+                  RowDefinitions="Auto, Auto" 
+                  ColumnSpacing="20" 
+                  RowSpacing="20">
+
+                <Border Grid.Row="0" Grid.Column="0"
+                        StrokeShape="RoundRectangle 25"
+                        BackgroundColor="White"
+                        Padding="15"
+                        HeightRequest="160"
+                        StrokeThickness="0">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelectGoalTypeTapped" CommandParameter="fingoal"/>
+                    </Border.GestureRecognizers>
+
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Image Source="fingoal.png" HeightRequest="60" WidthRequest="60"/>
+                        <Label Text="Финанси" 
+                               TextColor="#0C3B2E" 
+                               FontAttributes="Bold" 
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1"
+                        StrokeShape="RoundRectangle 25"
+                        BackgroundColor="White"
+                        Padding="15"
+                        HeightRequest="160"
+                        StrokeThickness="0">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelectGoalTypeTapped" CommandParameter="edugoal"/>
+                    </Border.GestureRecognizers>
+
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Image Source="edugoal.png" HeightRequest="60" WidthRequest="60"/>
+                        <Label Text="Образование" 
+                               TextColor="#0C3B2E" 
+                               FontAttributes="Bold" 
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0"
+                        StrokeShape="RoundRectangle 25"
+                        BackgroundColor="White"
+                        Padding="15"
+                        HeightRequest="160"
+                        StrokeThickness="0">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelectGoalTypeTapped" CommandParameter="healthgoal"/>
+                    </Border.GestureRecognizers>
+
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Image Source="healthgoal.png" HeightRequest="60" WidthRequest="60"/>
+                        <Label Text="Спорт" 
+                               TextColor="#0C3B2E" 
+                               FontAttributes="Bold" 
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1"
+                        StrokeShape="RoundRectangle 25"
+                        BackgroundColor="White"
+                        Padding="15"
+                        HeightRequest="160"
+                        StrokeThickness="0">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelectGoalTypeTapped" CommandParameter="personalgoal"/>
+                    </Border.GestureRecognizers>
+
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Image Source="personalgoal.png" HeightRequest="60" WidthRequest="60"/>
+                        <Label Text="Лични" 
+                               TextColor="#0C3B2E" 
+                               FontAttributes="Bold" 
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <Button Text="Отказ"
+                    BackgroundColor="Transparent"
+                    TextColor="#BB8A52"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    Clicked="OnCancelClicked"
+                    Margin="0,20,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
